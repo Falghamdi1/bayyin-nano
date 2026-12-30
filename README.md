@@ -25,6 +25,10 @@ Application Engineering Bootcamp, then extended with an evaluation, a
 stronger check and an evidence panel ([what changed](CHANGELOG.md)). It is a
 research prototype, not a production service.
 
+![A formal notice, the model's rewrite, and the code check rejecting an amount of 100 riyals that the notice never mentions](assets/bayyin-showcase.png)
+
+*A recorded model output on a synthetic notice. The verdict comes from the real check; the panels are redrawn from the app.*
+
 | Facts kept | A changed fact caught |
 |---|---|
 | ![All facts kept: the card is green and each fact is marked as found](docs/screenshots/verified.png) | ![A duration changed from 5 to 7 days: the card is red and the fact is marked as changed](docs/screenshots/flagged.png) |
@@ -309,6 +313,7 @@ notebooks/              the bootcamp notebooks, unchanged
 data/test_notices.json  the bootcamp's 10 test notices
 deploy/index.html       static results page
 docs/screenshots/       interface screenshots (preview mode)
+assets/                 the showcase image (SVG and PNG)
 ```
 
 `notebooks/arabic_simplifier.ipynb` embeds its own older copy of the
