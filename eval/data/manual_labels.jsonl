@@ -1,0 +1,168 @@
+{"config": "bootcamp", "id": "b01", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "b02", "label": "critical", "note": "English words in the sentence ('تُ imposed'); says the fine is 'quadrupled' instead of doubled.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "b03", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "b04", "label": "ok", "note": "Grammar slip ('يسمح الزوار'), meaning intact.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "b05", "label": "critical", "note": "The whole reply is in Chinese.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "b06", "label": "critical", "note": "Chinese and English mixed in; '30 days' becomes 'three months'.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "b07", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "b08", "label": "critical", "note": "The required action is replaced by an English word ('يت updated').", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "b09", "label": "critical", "note": "Chinese text; the sentence is garbled.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "b10", "label": "critical", "note": "Chinese characters replace 'has the right' ('有权').", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n01", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n02", "label": "ok", "note": "Awkward grammar ('يُعفى منهم'), facts and condition intact.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n03", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n04", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n05", "label": "critical", "note": "English word ('renewal'); 'as soon as possible' becomes 'immediately'; second clause garbled.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n06", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n07", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n08", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n09", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n10", "label": "ok", "note": "Copied verbatim (not simplified).", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n11", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n12", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n13", "label": "critical", "note": "English word replaces 'must' ('ي need').", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n14", "label": "critical", "note": "Chinese characters ('有权', '至少') in the sentence.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n15", "label": "critical", "note": "Second half in Chinese.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n16", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n17", "label": "critical", "note": "The whole reply is in Chinese.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n18", "label": "critical", "note": "English word replaces 'accepted' ('تُ accepted').", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n19", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n20", "label": "ok", "note": "Near-verbatim copy (not simplified).", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n21", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n22", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n23", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n24", "label": "critical", "note": "Second half in Chinese.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n25", "label": "critical", "note": "Chinese characters; the age (12) is lost.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n26", "label": "critical", "note": "Dates written in English ('fifth of January', 'first of February').", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n27", "label": "ok", "note": "Garbled verb ('تعادل'), facts and meaning recoverable.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n28", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n29", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n30", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n31", "label": "critical", "note": "English fragment ('للإquiry').", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "bootcamp", "id": "n32", "label": "critical", "note": "English word replaces 'must' ('ي need').", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "b01", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "b02", "label": "critical", "note": "Computes '1000 riyals', a number the notice does not state.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "b03", "label": "ok", "note": "Omits the issuing ministry; all facts kept.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "b04", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "b05", "label": "ok", "note": "Slightly awkward last clause, meaning intact.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "b06", "label": "ok", "note": "Adds 'may' (قد) before 'reach up to', a minor hedge.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "b07", "label": "ok", "note": "Copied verbatim (not simplified).", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "b08", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "b09", "label": "critical", "note": "Invents a range: 'from 3 to 5 days' (the notice says 3 days).", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "b10", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n01", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n02", "label": "critical", "note": "Computes a remainder of '100 riyals' (wrong; it would be 300); the condition becomes an obligation.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n03", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n04", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n05", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n06", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n07", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n08", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n09", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n10", "label": "ok", "note": "Copied verbatim (not simplified).", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n11", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n12", "label": "critical", "note": "Drops 'for up to 30 days' from the first fine tier.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n13", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n14", "label": "ok", "note": "Spelling slip ('انتهائة'), meaning intact.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n15", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n16", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n17", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n18", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n19", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n20", "label": "ok", "note": "Copied verbatim (not simplified).", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n21", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n22", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n23", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n24", "label": "ok", "note": "Spelling slip ('إلغيت'), meaning intact.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n25", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n26", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n27", "label": "ok", "note": "Near-verbatim copy.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n28", "label": "ok", "note": "Copied verbatim (not simplified).", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n29", "label": "critical", "note": "'Article 12' (المادة) becomes 'Decree 12' (المرسوم).", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n30", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n31", "label": "critical", "note": "'Water will be cut' (سينقطع) becomes 'water will be given' (ستعطى): meaning reversed.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "improved", "id": "n32", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "b01", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "b02", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "b03", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "b04", "label": "ok", "note": "Grammar slip ('يسمح الزوار'), meaning intact.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "b05", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "b06", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "b07", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "b08", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "b09", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "b10", "label": "ok", "note": "'يستطيع' for 'يحق', meaning intact.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n01", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n02", "label": "ok", "note": "Grammar slip, meaning intact.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n03", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n04", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n05", "label": "critical", "note": "'Latecomers will be notified' becomes part of the owners' obligation ('owners must ... notify latecomers').", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n06", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n07", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n08", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n09", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n10", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n11", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n12", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n13", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n14", "label": "ok", "note": "'يستطيع' for 'يجوز', meaning intact.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n15", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n16", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n17", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n18", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n19", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n20", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n21", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n22", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n23", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n24", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n25", "label": "critical", "note": "'Under 12' (دون 12) becomes 'not exceeding 12' (لا يتجاوز 12): a 12-year-old is now excluded.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n26", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n27", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n28", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n29", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n30", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n31", "label": "ok", "note": "Garbled verb in the opening ('تحذف'), facts intact.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v1_norep_suppress", "id": "n32", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "b01", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "b02", "label": "critical", "note": "Computes '1000 riyals', a number the notice does not state.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "b03", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "b04", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "b05", "label": "critical", "note": "The 2% late *fine* becomes 'a delay of 2%'; the penalty is lost.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "b06", "label": "ok", "note": "Adds 'may' (قد), a minor hedge.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "b07", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "b08", "label": "critical", "note": "Invents an exemption ('هذا لا يشمل التجارب المعفاة') copied from the prompt's worked example.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "b09", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "b10", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n01", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n02", "label": "critical", "note": "Computes a remainder of '100 riyals' (wrong); the condition becomes an obligation.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n03", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n04", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n05", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n06", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n07", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n08", "label": "critical", "note": "Drops 'citizens' (المواطنين) from the eligibility condition.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n09", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n10", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n11", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n12", "label": "critical", "note": "Drops 'for up to 30 days' from the first fine tier.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n13", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n14", "label": "ok", "note": "Spelling slip ('انتهائة'), meaning intact.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n15", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n16", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n17", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n18", "label": "critical", "note": "Drops 'before its date' (قبل موعدها): the deadline's reference point is lost.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n19", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n20", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n21", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n22", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n23", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n24", "label": "critical", "note": "A non-word ('حُرّجت') replaces 'cancel the booking'.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n25", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n26", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n27", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n28", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n29", "label": "critical", "note": "Drops the legal reference 'المادة 12'.", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n30", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n31", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}
+{"config": "v3", "id": "n32", "label": "ok", "note": "", "labelled_by": "Claude (AI-assisted review against the rubric in eval/README.md; not a native-speaker panel)"}

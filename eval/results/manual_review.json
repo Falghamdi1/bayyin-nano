@@ -1,0 +1,144 @@
+{
+  "bootcamp": {
+    "stats": {
+      "critical": 17,
+      "n": 42,
+      "blocked_and_critical": 16,
+      "blocked_and_ok": 0,
+      "flagged_and_critical": 17,
+      "flagged_and_ok": 3
+    },
+    "misses": [],
+    "false_alarms": [
+      {
+        "id": "n03",
+        "codes": [
+          "penalty_added"
+        ],
+        "note": ""
+      },
+      {
+        "id": "n07",
+        "codes": [
+          "permission_lost"
+        ],
+        "note": ""
+      },
+      {
+        "id": "n08",
+        "codes": [
+          "unit_dropped"
+        ],
+        "note": ""
+      }
+    ]
+  },
+  "improved": {
+    "stats": {
+      "critical": 6,
+      "n": 42,
+      "blocked_and_critical": 5,
+      "blocked_and_ok": 0,
+      "flagged_and_critical": 5,
+      "flagged_and_ok": 0
+    },
+    "misses": [
+      {
+        "id": "n31",
+        "note": "'Water will be cut' (سينقطع) becomes 'water will be given' (ستعطى): meaning reversed."
+      }
+    ],
+    "false_alarms": []
+  },
+  "v1_norep_suppress": {
+    "stats": {
+      "critical": 2,
+      "n": 42,
+      "blocked_and_critical": 1,
+      "blocked_and_ok": 0,
+      "flagged_and_critical": 1,
+      "flagged_and_ok": 4
+    },
+    "misses": [
+      {
+        "id": "n05",
+        "note": "'Latecomers will be notified' becomes part of the owners' obligation ('owners must ... notify latecomers')."
+      }
+    ],
+    "false_alarms": [
+      {
+        "id": "b06",
+        "codes": [
+          "obligation_lost"
+        ],
+        "note": ""
+      },
+      {
+        "id": "b10",
+        "codes": [
+          "scope_lost",
+          "permission_lost"
+        ],
+        "note": "'يستطيع' for 'يحق', meaning intact."
+      },
+      {
+        "id": "n03",
+        "codes": [
+          "penalty_added"
+        ],
+        "note": ""
+      },
+      {
+        "id": "n14",
+        "codes": [
+          "permission_lost"
+        ],
+        "note": "'يستطيع' for 'يجوز', meaning intact."
+      }
+    ]
+  },
+  "v3": {
+    "stats": {
+      "critical": 9,
+      "n": 42,
+      "blocked_and_critical": 4,
+      "blocked_and_ok": 0,
+      "flagged_and_critical": 5,
+      "flagged_and_ok": 2
+    },
+    "misses": [
+      {
+        "id": "b05",
+        "note": "The 2% late *fine* becomes 'a delay of 2%'; the penalty is lost."
+      },
+      {
+        "id": "n08",
+        "note": "Drops 'citizens' (المواطنين) from the eligibility condition."
+      },
+      {
+        "id": "n18",
+        "note": "Drops 'before its date' (قبل موعدها): the deadline's reference point is lost."
+      },
+      {
+        "id": "n24",
+        "note": "A non-word ('حُرّجت') replaces 'cancel the booking'."
+      }
+    ],
+    "false_alarms": [
+      {
+        "id": "b10",
+        "codes": [
+          "scope_lost"
+        ],
+        "note": ""
+      },
+      {
+        "id": "n03",
+        "codes": [
+          "penalty_added"
+        ],
+        "note": ""
+      }
+    ]
+  }
+}
