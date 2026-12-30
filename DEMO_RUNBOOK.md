@@ -1,71 +1,62 @@
-# Demo Runbook — بيّن · Bayyin
+# Demo runbook — بيّن · Bayyin
 
-## Before the demo (do this ~15–20 minutes ahead)
+## Before (15 minutes ahead)
 
-- [ ] Open the Hugging Face Space URL yourself, from your own phone or
-      laptop, to wake it if it's sleeping (free-tier Spaces sleep after
-      inactivity — first visit after sleeping is a slow cold start).
-- [ ] Submit one of the three built-in examples and confirm you get real
-      Arabic output back, not an error.
-- [ ] Note whether the gate verdict was green (numbers preserved) or red
-      (flagged) — either is fine to show; know which one you got so you're
-      not surprised live.
-- [ ] Have the QR code ready (printed or on a slide) — it should point at
-      the Space URL, not a Colab or Vercel link.
-- [ ] Have a backup screenshot of a successful run, in case you need to show
-      *something* while troubleshooting live.
-- [ ] Know the fallback path cold: Colab notebook open in a tab, ready to
-      run, in case the Space is unreachable (see `DEPLOYMENT.md` §3).
+- [ ] Start the app with a public link: `python app.py --share` on a GPU
+      machine, or the Colab cells in `DEPLOYMENT.md`. Run one example so the
+      model is loaded.
+- [ ] Make the QR code from today's link (it changes on every run) and open it
+      on a phone on a different network. Without `--share`, the app only opens
+      on the machine running it.
+- [ ] Keep `python app.py --preview` ready in a second terminal as a fallback.
+- [ ] Keep `docs/screenshots/` open in case nothing runs. Say they are
+      screenshots.
 
-## During the demo
+## The three-minute demo
 
-1. State the problem in one sentence: formal Arabic notices are hard for
-   many readers — tourists, new residents — to act on correctly.
-2. Submit one clear example live (use one of the three built-in examples if
-   you want a guaranteed-good result, or a fresh notice if you're
-   confident).
-3. Show the simplified output next to the original.
-4. Point out the verdict banner and explain what it means: a deterministic
-   code check, not a second model call, confirms every number and date from
-   the original still appears in the simplified text.
-5. Name the architecture in one line: one model call (Qwen2.5-3B-Instruct),
-   then a regex-based code gate — no second LLM call for verification.
-6. Mention limitations honestly if asked or if time allows:
-   - The gate is regex-based; a number spelled as a word instead of digits
-     would slip past it (mitigated by an explicit prompt rule, not
-     eliminated).
-   - Evaluation results (10/10 meaning preserved, 10/10 judged simpler,
-     6/10 gate pass, n=10) come from an invented 10-notice test set, not
-     real-world traffic.
-   - The 10/10 vs 6/10 gap is a genuine finding — the gate is stricter than
-     human judgment — not a bug being hidden.
-7. Invite peers to scan the QR code and try their own notice on their own
-   phones.
+1. **The problem (one sentence).** A formal notice hides the two things a
+   reader cannot get wrong: the amount and the deadline.
+2. **A faithful rewrite.** Click «موعد وتسجيل», then «بسّط الإشعار». The card
+   turns green and the panel lists the facts the code found in the original,
+   each marked ✓.
+3. **A real catch.** Paste this bootcamp test notice:
 
-## If the backend fails live
+   > وفقاً للائحة المرورية الجديدة، تُفرض غرامة قدرها 500 ريال على عدم ربط حزام الأمان، وتُضاعف الغرامة في حال التكرار خلال 90 يوماً.
 
-Work down this list — don't spend more than a minute on any one step before
-moving to the next:
+   With the default settings the model has answered "…تُضاعف الغرامة إلى 1000
+   ريال" in our runs: it did the arithmetic itself. The card turns red: the
+   amount «1000 ريال» is not in the notice. Greedy decoding makes this
+   repeatable on the same setup; another GPU or library version may phrase it
+   differently. (In preview mode, «إشعار مركّب» shows a guaranteed mismatch;
+   say that its reply is canned.)
+   *Optional, the amber state:* «إرشادات زيارة» came back as «احصل على موافقة
+   الموظف المختص قبل التصوير». The meaning survived, but «عدم … إلا» is gone, so
+   the card turns amber and asks the reader to compare. Review points are
+   prompts to check, not errors.
+4. **How it works (one line).** One call to a 3-billion-parameter open model,
+   then a check written in code, not a second model: it extracts every
+   amount, date, time, duration and reference from the original and looks for
+   each one in the rewrite.
+5. **What we measured.** On 42 synthetic notices: 36 faithful rewrites with
+   the current settings versus 25 with the bootcamp settings; Chinese or
+   English leaking in dropped from 16 replies to 0; the check stopped 21 of the
+   23 critical errors we found in real outputs and blocked none of the faithful
+   ones.
+6. **What it cannot do.** It checks facts, not meaning. A rewrite that turned
+   "the water will be cut" into "the water will be given" kept every number
+   and passed. That is why the interface tells the reader to check the
+   original.
 
-1. **Retry once.** A slow/cold Space can look like a failure on the first
-   request after sleeping.
-2. **Switch to the Colab fallback.** If you kept the notebook open and
-   already ran it earlier, this is just running the launch cell again for a
-   fresh `gradio.live` link.
-3. **Show the backup screenshot** of a previously successful run while you
-   explain what would normally happen — say plainly that this is a
-   recorded result, not a live call right now.
-4. **Fall back to `deploy/index.html`** (already deployed to Vercel, or open
-   the file locally) — it shows real recorded input/output pairs and the
-   evaluation numbers. State clearly that it is a static backup, not a live
-   model call.
+## If something fails
 
-Never present a static screenshot or the backup page as if it were live
-inference — say explicitly which mode you're in.
+1. Retry once (the first request after a cold start is slow).
+2. Switch to `python app.py --preview` and say it is the preview.
+3. Show the screenshots and say they are screenshots.
 
-## After the demo
+Never present the preview or a screenshot as live inference.
 
-- [ ] If peers tested it with real notices, no action needed — the app does
-      not log or store submitted text anywhere; each request is stateless.
-- [ ] If you deployed a Colab fallback link, disconnect the runtime once
-      done (it counts against your Colab GPU quota while connected).
+## Things not to claim
+
+- Not "100% accurate", not "verified meaning", not "production-ready".
+- The evaluation labels are AI-assisted, not a native-speaker panel.
+- The notices are synthetic, not real government notices.

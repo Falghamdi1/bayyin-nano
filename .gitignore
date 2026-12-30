@@ -8,3 +8,4 @@ HF_TOKEN
 node_modules/
 .vercel
 .claude/
+brag-output*/
