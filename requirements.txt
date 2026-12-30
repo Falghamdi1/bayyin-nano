@@ -1,5 +1,7 @@
 torch>=2.1
-transformers==4.57.6
+# Evaluated with transformers 5.19 (eval/results/model_eval.md); the bootcamp notebooks used 4.57.6.
+transformers>=4.56,<6
 accelerate
-gradio>=4.36
+# ui.py supports both the Gradio 5 and Gradio 6 APIs; evaluated on 6.9.
+gradio>=5,<7
 spaces>=0.30  # only used on Hugging Face Spaces (ZeroGPU); no-op import fallback elsewhere
