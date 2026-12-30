@@ -1,15 +1,17 @@
-# Source of truth for Bayyin's Gradio interface. scripts/sync_notebook_ui.py
-# copies this file's content into the Colab notebook's UI cell.
+# Source of truth for Bayyin's Gradio interface. The Colab notebook embeds a
+# copy of this file in its UI cell; paste the new version there after editing.
 """Bayyin's Gradio interface. The model is supplied as a callback, never loaded here."""
 from html import escape
 from inspect import signature
 from pathlib import Path
 import tempfile
+import threading
 
 
 EXAMPLES = [
     ("موعد وتسجيل", "تعلن الجهة المنظمة عن تمديد فترة التسجيل في الفعالية حتى تاريخ ١٥ نوفمبر، على أن يتم سداد الرسوم البالغة ٢٥٠ ريالاً قبل هذا الموعد."),
     ("رسوم وخدمات", "يتعين على المستفيد سداد رسوم الخدمة البالغة ١٢٠ ريالاً خلال ٧ أيام من تاريخ تقديم الطلب، مع الاحتفاظ بإيصال السداد."),
+    ("إشعار مركّب", "يُفتح باب التسجيل في برنامج الدعم اعتباراً من 1 مارس حتى 31 مارس 2026، ويُشترط ألا يقل عمر المتقدم عن 25 عاماً، ولا يُقبل الطلب إلا بعد سداد رسوم قدرها 150 ريالاً خلال 5 أيام من تاريخ التسجيل."),
     ("إرشادات زيارة", "يرجى من جميع الزوار الالتزام بالهدوء داخل المبنى، وعدم التصوير إلا بعد الحصول على موافقة الموظف المختص."),
 ]
 
@@ -29,6 +31,8 @@ OK = "#215C44"
 OK_BG = "#E7F0EB"
 FLAG = "#8E2025"
 FLAG_BG = "#F7E9E9"
+REVIEW = "#7A5200"     # 6.3:1 on REVIEW_BG
+REVIEW_BG = "#FBF3E2"
 
 
 def icon(name, size=22):
@@ -131,6 +135,29 @@ body, .gradio-container {{ background: {PAPER} !important; }}
 .review-card.error {{ background: {FLAG_BG}; border-color: {FLAG}33; }}
 .review-card.error .review-icon, .review-card.error h3 {{ color: {FLAG}; }}
 .review-card.error p {{ color: {FLAG}; }}
+.review-card.review {{ background: {REVIEW_BG}; border-color: {REVIEW}33; }}
+.review-card.review .review-icon, .review-card.review h3, .review-card.review p {{ color: {REVIEW}; }}
+.evidence {{ margin-top: 14px; padding: 18px 20px; border: 1px solid {RULE}; border-radius: 12px; background: {PAPER_RAISED}; }}
+.evidence h4 {{ margin: 0 0 4px; font-size: 13px; font-weight: 600; color: {INK}; }}
+.evidence .why {{ margin: 0 0 12px; font-size: 11.5px; color: {SOFT}; }}
+.chips {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }}
+.chip {{ display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 12px; font-size: 12.5px;
+  border: 1px solid {RULE}; background: {PAPER}; color: {INK}; }}
+.chip small {{ color: {SOFT}; font-size: 10.5px; }}
+.chip.kept {{ background: {OK_BG}; border-color: {OK}55; color: {OK}; }}
+.chip.lost, .chip.added {{ background: {FLAG_BG}; border-color: {FLAG}55; color: {FLAG}; }}
+.chip.unit {{ background: {REVIEW_BG}; border-color: {REVIEW}55; color: {REVIEW}; }}
+.points {{ margin: 12px 0 0; padding: 0 18px 0 0; font-size: 12.5px; line-height: 1.9; color: {INK}; }}
+.points li.error {{ color: {FLAG}; }}
+.points li.warning {{ color: {REVIEW}; }}
+.evidence details {{ margin-top: 12px; border-top: 1px solid {RULE}; padding-top: 10px; }}
+.evidence summary {{ cursor: pointer; font-size: 12.5px; color: {ACCENT}; font-weight: 500; }}
+.compare {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }}
+.compare > div {{ background: {PAPER}66; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 2.1; color: {INK}; }}
+.compare b {{ display: block; font-size: 11px; color: {SOFT}; font-weight: 500; margin-bottom: 4px; }}
+mark.f-kept {{ background: {OK_BG}; color: {OK}; border-radius: 4px; padding: 0 2px; }}
+mark.f-lost, mark.f-added {{ background: {FLAG_BG}; color: {FLAG}; border-radius: 4px; padding: 0 2px; }}
+mark.f-unit {{ background: {REVIEW_BG}; color: {REVIEW}; border-radius: 4px; padding: 0 2px; }}
 .guide {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 26px 9px 24px; }}
 .guide-step h3 {{ margin: 0 0 4px; font-size: 12.5px; color: {INK}; font-weight: 600; }}
 .guide-step p {{ margin: 0; font-size: 11.5px; color: {SOFT}; line-height: 1.8; }}
@@ -152,6 +179,7 @@ footer {{ display: none !important; }}
   #example-row button {{ font-size: 10px; padding: 8px; }}
   .guide {{ grid-template-columns: 1fr; gap: 14px; padding-inline: 0; }}
   .bayan-footer {{ align-items: flex-start; }}
+  .compare {{ grid-template-columns: 1fr; }}
 }}
 @media (max-width: 420px) {{
   .nav-links {{ font-size: 10px; gap: 13px; }}
@@ -193,10 +221,77 @@ def empty_html(loading=False):
 
 def review_html(kind="idle", detail=None):
     titles = {"idle": "المراجعة جزء من الوضوح.", "loading": "نجهّز الصياغة المبسّطة", "good": "اكتمل الفحص الأولي",
-              "neutral": "المعنى يحتاج إلى مراجعتك", "warn": "انتبه لبعض التفاصيل", "error": "تعذّر تبسيط الإشعار"}
-    detail = detail or "بعد التبسيط، نفحص الأرقام والتواريخ التي نتعرّف عليها. تبقى مراجعة المعنى والشروط مسؤولية القارئ."
-    glyph = "alert" if kind in ("error", "warn") else "shield"
+              "neutral": "المعنى يحتاج إلى مراجعتك", "review": "الحقائق محفوظة، وبعض النقاط تحتاج مراجعتك",
+              "warn": "انتبه: الصياغة لا تطابق الأصل في بعض التفاصيل", "error": "تعذّر تبسيط الإشعار"}
+    detail = detail or "بعد التبسيط، نفحص الأرقام والتواريخ والشروط التي نتعرّف عليها. تبقى مراجعة المعنى مسؤولية القارئ."
+    glyph = "alert" if kind in ("error", "warn", "review") else "shield"
     return f'<section class="review-card {kind}" role="status" aria-live="polite"><div class="review-icon">{icon(glyph)}</div><div><h3>{titles[kind]}</h3><p>{escape(detail)}</p></div></section>'
+
+
+_FACT_STATUS = {
+    "preserved": ("kept", "✓ موجود"),
+    "unit_dropped": ("unit", "بدون وحدته"),
+    "unit_added": ("unit", "أُضيفت له وحدة"),
+    "unit_changed": ("lost", "تغيّرت وحدته"),
+    "changed": ("lost", "تغيّر"),
+    "missing": ("lost", "✗ مفقود"),
+}
+
+
+def _highlight(text, spans):
+    """Escape `text` and wrap the given (start, end, css_class) spans in <mark>."""
+    out, pos = [], 0
+    for start, end, cls in sorted(spans):
+        if start < pos or end > len(text):
+            continue
+        out.append(escape(text[pos:start]))
+        out.append(f'<mark class="{cls}">{escape(text[start:end])}</mark>')
+        pos = end
+    out.append(escape(text[pos:]))
+    return "".join(out)
+
+
+def evidence_html(result):
+    """What the code checked: facts found in the original, their fate in the
+    rewrite, and the review points. Empty when the result carries no fact
+    details (for example the notebook pipeline)."""
+    facts, added, findings = result.get("facts"), result.get("added") or [], result.get("findings") or []
+    if facts is None:
+        return ""
+    chips = []
+    for f in facts:
+        cls, word = _FACT_STATUS.get(f["status"], ("", f["status"]))
+        extra = f' ← «{escape(f["output"]["text"])}»' if f["status"] != "preserved" and f.get("output") else ""
+        chips.append(f'<span class="chip {cls}"><small>{escape(f["label"])}</small> {escape(f["text"])} · {word}{extra}</span>')
+    for a in added:
+        chips.append(f'<span class="chip added"><small>{escape(a["label"])}</small> {escape(a["text"])} · غير موجود في الأصل</span>')
+    fact_block = (
+        f'<div class="chips">{"".join(chips)}</div>' if chips
+        else '<p class="why">لم يجد الفحص أرقاماً أو تواريخ أو مبالغ في النص الأصلي.</p>'
+    )
+    points = "".join(
+        f'<li class="{f["severity"]}">{escape(f["message"])}</li>'
+        for f in findings
+        if f["code"] not in ("missing", "changed", "added", "unit_changed", "unit_dropped", "unit_added")
+    )
+    points_block = f'<ul class="points">{points}</ul>' if points else ""
+
+    src_spans = [(f["start"], f["end"], "f-" + _FACT_STATUS.get(f["status"], ("lost", ""))[0]) for f in facts]
+    out_spans = [(f["output"]["start"], f["output"]["end"], "f-" + _FACT_STATUS.get(f["status"], ("lost", ""))[0])
+                 for f in facts if f.get("output")]
+    out_spans += [(a["start"], a["end"], "f-added") for a in added]
+    compare = (
+        '<details><summary>قارن النصين</summary><div class="compare">'
+        f'<div><b>النص الأصلي</b>{_highlight(result["original"], src_spans)}</div>'
+        f'<div><b>الصياغة المبسّطة</b>{_highlight(result["simplified"], out_spans)}</div>'
+        "</div></details>"
+    )
+    return (
+        '<section class="evidence" aria-label="ما الذي فحصه الكود">'
+        "<h4>الحقائق في النص الأصلي</h4>"
+        '<p class="why">استخرجها الكود من النص الأصلي، لا الموديل، ثم بحث عنها في الصياغة.</p>'
+        f"{fact_block}{points_block}{compare}</section>"
+    )
 
 
 def counter_html(text, limit):
@@ -211,14 +306,27 @@ def result_meta(original="", simplified=""):
     return f'<div class="result-meta"><span>كلمات الأصل <b>{len(original.split())}</b> · كلمات الصياغة <b>{len(simplified.split())}</b></span><span>جاهز للمراجعة</span></div>'
 
 
+# Gradio copies the download file into its own cache when the result is sent
+# (and deletes that copy through delete_cache); ours is only needed until then.
+KEEP_OWN_COPY_SECONDS = 120
+
+
+def _delete_later(path):
+    timer = threading.Timer(KEEP_OWN_COPY_SECONDS, lambda: Path(path).unlink(missing_ok=True))
+    timer.daemon = True  # never delays shutdown; the temporary folder goes with the process
+    timer.start()
+
+
 def write_download(result, status):
     """Prepare a UTF-8 copy with the original, review notes and disclosure attached."""
+    points = "".join(f"- {f['message']}\n" for f in result.get("findings") or [])
     text = (f"بيّن — تبسيط إشعار\n\nالنص الأصلي\n{result['original']}\n\n"
-            f"الصياغة المبسّطة\n{result['simplified']}\n\nالفحص الأولي\n{status}\n\n{DISCLOSURE_TEXT}\n")
+            f"الصياغة المبسّطة\n{result['simplified']}\n\nالفحص الأولي\n{status}\n{points}\n{DISCLOSURE_TEXT}\n")
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8-sig", suffix=".txt", prefix="bayan_",
                                      dir=_DOWNLOAD_DIR.name, delete=False) as handle:
         handle.write(text)
-        return handle.name
+    _delete_later(handle.name)
+    return handle.name
 
 
 def launch_demo(demo, **kwargs):
@@ -248,8 +356,10 @@ def build_demo(simplify_fn, status_fn, max_input_chars=800, *, preview=False):
         block_style = {"theme": theme, "css": CSS}
         launch_style = {}
 
+    # Download files contain the notice text: an hourly sweep deletes cached
+    # files older than an hour. Nothing else is written to disk.
     with gr.Blocks(title="بيّن · إشعار أوضح", **block_style, analytics_enabled=False,
-                   fill_width=True, delete_cache=(86400, 86400)) as demo:
+                   fill_width=True, delete_cache=(3600, 3600)) as demo:
         with gr.Column(elem_id="bayan"):
             if preview:
                 gr.HTML('<div class="preview-banner">معاينة الواجهة فقط · النتائج أمثلة مكتوبة مسبقاً، ولا يتم تشغيل الموديل. اختر أحد الأمثلة لتجربة الواجهة.</div>')
@@ -278,28 +388,46 @@ def build_demo(simplify_fn, status_fn, max_input_chars=800, *, preview=False):
                         copy = gr.Button("نسخ النص", interactive=False, scale=1, min_width=85, elem_id="copy-result")
                         download = gr.DownloadButton("تنزيل النص والمراجعة ↓", interactive=False, scale=2, min_width=120, elem_id="download-result")
             review = gr.HTML(review_html(), elem_id="review-status")
+            # Always mounted, and empty until there is a result. Gradio 6 mounts a
+            # component that starts hidden only when it is first shown, and when
+            # one response shows two of them (this and the result box) it can
+            # drop one: the panel was missing after the first submit.
+            evidence = gr.HTML("", elem_id="evidence")
             gr.HTML(f'''<section id="guide" class="guide" aria-label="كيف يعمل بيّن؟">
               <div class="guide-step"><h3>أضف الإشعار</h3><p>فقرة عربية واحدة، بحد أقصى {max_input_chars} حرف.</p></div>
-              <div class="guide-step"><h3>بسّط الصياغة</h3><p>كلمات أقرب وجمل أسهل للقراءة.</p></div>
-              <div class="guide-step"><h3>راجع التفاصيل</h3><p>قارن الأرقام والمواعيد والشروط بالأصل.</p></div>
+              <div class="guide-step"><h3>بسّط الصياغة</h3><p>استدعاء واحد للموديل يعيد الصياغة بكلمات أقرب وجمل أقصر.</p></div>
+              <div class="guide-step"><h3>راجع التفاصيل</h3><p>الكود، لا موديل آخر، يقارن الأرقام والتواريخ والشروط بالأصل.</p></div>
             </section><div class="bayan-footer"><span>{DISCLOSURE_TEXT}</span><span class="footer-wordmark">بيّن · لغة أقرب للناس</span></div>''')
 
-        view_outputs = [counter, output, blank, review, download, copy, meta, submit]
+        view_outputs = [counter, output, blank, review, evidence, download, copy, meta, submit]
 
         def edit(text):
             valid_length = bool(text and text.strip()) and len(text) <= max_input_chars
             return (counter_html(text, max_input_chars), gr.update(value="", visible=False),
-                    gr.update(value=empty_html(), visible=True), review_html(),
+                    gr.update(value=empty_html(), visible=True), review_html(), "",
                     gr.update(value=None, interactive=False), gr.update(value="نسخ النص", interactive=False),
                     result_meta(), gr.update(interactive=valid_length))
 
+        # The text the view was last reset for. source.change also fires when the
+        # app itself fills the box; comparing with this ignores those echoes.
+        shown_text = gr.State("")
+
         def fill(text):
+            return (text, text, *edit(text))
+
+        def edit_if_new(text, shown):
+            text = text or ""
+            if text == shown:
+                return tuple(gr.skip() for _ in range(1 + len(view_outputs)))
             return (text, *edit(text))
 
-        source.input(edit, source, view_outputs, queue=False, show_progress="hidden", trigger_mode="always_last")
-        clear.click(lambda: fill(""), outputs=[source, *view_outputs], queue=False, show_progress="hidden")
+        # change, not input: Gradio 6 raises input on key presses only, so a
+        # pasted notice left the counter at 0 and the button disabled.
+        source.change(edit_if_new, [source, shown_text], [shown_text, *view_outputs], queue=False,
+                      show_progress="hidden", trigger_mode="always_last")
+        clear.click(lambda: fill(""), outputs=[source, shown_text, *view_outputs], queue=False, show_progress="hidden")
         for button, (_, example) in zip(example_buttons, EXAMPLES):
-            button.click(lambda value=example: fill(value), outputs=[source, *view_outputs], queue=False, show_progress="hidden")
+            button.click(lambda value=example: fill(value), outputs=[source, shown_text, *view_outputs], queue=False, show_progress="hidden")
         copy.click(fn=None, inputs=output, outputs=copy, queue=False, js="""async (text) => {
             try { await navigator.clipboard.writeText(text); return 'تم النسخ ✓'; }
             catch { return 'حدد النص للنسخ'; }
@@ -315,34 +443,45 @@ def build_demo(simplify_fn, status_fn, max_input_chars=800, *, preview=False):
             return (*locked, gr.update(value="جارٍ التبسيط…", interactive=False),
                    gr.update(value="", visible=False), gr.update(value=empty_html(True), visible=True),
                    review_html("loading", "ستظهر الصياغة هنا عند اكتمالها. بعدها قارن التفاصيل بالنص الأصلي."),
-                   gr.update(value=None, interactive=False), gr.update(value="نسخ النص", interactive=False), result_meta(), text)
+                   "",
+                   gr.update(value=None, interactive=False), gr.update(value="نسخ النص", interactive=False), result_meta(), text, text)
 
         def respond(text):
             try:
                 result = simplify_fn(text)  # Exactly one pipeline invocation; no second model.
                 if result.get("error"):
                     final = (gr.update(value="", visible=False), gr.update(value=empty_html(), visible=True),
-                             review_html("error", result["error"]), gr.update(value=None, interactive=False),
+                             review_html("error", result["error"]), "",
+                             gr.update(value=None, interactive=False),
                              gr.update(value="نسخ النص", interactive=False), result_meta())
                 else:
                     status = status_fn(result)
-                    kind = "warn" if not result["gate_passed"] else "good" if result.get("facts_detected") else "neutral"
+                    if not result["gate_passed"]:
+                        kind = "warn"
+                    elif result.get("findings"):
+                        kind = "review"
+                    else:
+                        kind = "good" if result.get("facts_detected") else "neutral"
                     path = write_download(result, status) if result["simplified"].strip() else None
                     final = (gr.update(value=result["simplified"], visible=True), gr.update(visible=False),
-                             review_html(kind, status), gr.update(value=path, interactive=bool(path)),
+                             review_html(kind, status), evidence_html(result),
+                             gr.update(value=path, interactive=bool(path)),
                              gr.update(value="نسخ النص", interactive=bool(result["simplified"].strip())),
                              result_meta(result["original"], result["simplified"]))
             except Exception:
-                # Hide implementation errors from the interface; preserve the source for retry.
+                # Log server-side (no notice text); show a plain message to the user.
+                import logging
+                logging.getLogger("bayyin").exception("simplification failed")
                 final = (gr.update(value="", visible=False), gr.update(value=empty_html(), visible=True),
                          review_html("error", "حدث خطأ أثناء التبسيط. تأكد من تحميل النموذج، ثم أعد المحاولة."),
+                         "",
                          gr.update(value=None, interactive=False), gr.update(value="نسخ النص", interactive=False), result_meta())
             unlocked = [gr.update(interactive=True) for _ in controls]
             unlocked[0] = gr.update(value=text, interactive=True)
             return (*unlocked, gr.update(value="بسّط الإشعار  ←", interactive=bool(text and text.strip()) and len(text) <= max_input_chars), *final)
 
-        response_outputs = [*controls, submit, output, blank, review, download, copy, meta]
-        submit.click(begin, source, [*response_outputs, submitted_text], queue=False,
+        response_outputs = [*controls, submit, output, blank, review, evidence, download, copy, meta]
+        submit.click(begin, source, [*response_outputs, submitted_text, shown_text], queue=False,
                      trigger_mode="once", show_progress="hidden").then(
             respond, submitted_text, response_outputs, concurrency_limit=1,
             concurrency_id="simplify", show_progress="hidden",
