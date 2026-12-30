@@ -132,10 +132,10 @@ bayyin/
 
 | Member | Role |
 |---|---|
-| Faisal Alghamdi | — |
-| _fill in_ | — |
-| _fill in_ | — |
-| _fill in_ | — |
+| Faisal Alghamdi | leader/architect |
+| Ahmad alfaidi | tester |
+| Nasser khalwi| UI/UX designer |
+| Fahad alshehri |Developer |
 
 ## Deployment
 
