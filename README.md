@@ -349,7 +349,7 @@ AI coding assistant.
 
 ## License
 
-The code's license is not chosen yet: [`LICENSE`](LICENSE) is a placeholder.
+The code is released under the [MIT License](LICENSE).
 
 The default model has its own terms. Qwen2.5-3B-Instruct is under the
 [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE):
